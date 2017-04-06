@@ -30,50 +30,28 @@ Consider this example:
 </html>
 ````
 
-````
-1.                     <html> / parent = null  / HasChild / render tag Opened  / push stack / CurParent = html
-
-1.                     <body> / parent = html  / HasChild / render tag Opened  / push stack / CurParent = body
-
-1.                     <div>  / parent = body  / HasChild / render tag Opened  / push stack / CurParent = div
-
-1.                     Hello  / parent = div   / NO child / render text        / NO push    / CurParent unchanged
-
-1.  POP / </div> /     <ul>   / parent -> body / HasChild / render tag Opened  / push stack / CurParent = ul
-
-1.                     <li>   / parent = ul    / HasChid  / render tag Opened  / push stack / CurParent = li
-
-1.                     Item1  / parent = li    / NO child / render text        / NO push    / CurParent unchanged
-
-1.  POP / </li>        <li>   / parent -> ul   / HasChild / render tag Opened  / push stack / CurParent = li
-
-1.                     Item2  / parent = ul    / NO child / render text        / NO push    / CurParent unchanged
-
-1. POP / </li></ul> / <br>   / parent -> div  / NO child / render tag Closed  / NO push    / CurParent unchanged
-
-1.                    <ol>   / parent = div   / HasChild / render tag Opened  / push stack / CurParent = ol
-
-1.                    <li>   / parent = ol    / HasChild / render tag Opened  / push stack / CurParent = li
-
-1.                    Item3  / parent = li    / NO child / render text        / NO push    / CurParent unchanged
-
-1. POP / </li></ol>   <p>    / parent -> body / HasChild / render tag Opened  / push stack / CurParent = p
-
-1.                    goodbye/ parent = p     / NO child / render text        / NO push    / CurParent unchanged
-
-1. POP / </p>         Later  / parent -> body / NO child / render text        / NO push    / CurParent unchanged
-
-1. POP / </body>
-
-1. POP / </html>
-````
-
+1. `                   <html> / parent = null  / HasChild / render tag Opened  / push stack / CurParent = html`
+1. `                   <body> / parent = html  / HasChild / render tag Opened  / push stack / CurParent = body`
+1. `                   <div>  / parent = body  / HasChild / render tag Opened  / push stack / CurParent = div`
+1. `                   Hello  / parent = div   / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </div> /     <ul>   / parent -> body / HasChild / render tag Opened  / push stack / CurParent = ul`
+1. `                    <li>   / parent = ul    / HasChid  / render tag Opened  / push stack / CurParent = li`
+1. `                   Item1  / parent = li    / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </li>        <li>   / parent -> ul   / HasChild / render tag Opened  / push stack / CurParent = li`
+1. `                    Item2  / parent = ul    / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </li></ul> / <br>   / parent -> div  / NO child / render tag Closed  / NO push    / CurParent unchanged`
+1. `                   <ol>   / parent = div   / HasChild / render tag Opened  / push stack / CurParent = ol`
+1. `                   <li>   / parent = ol    / HasChild / render tag Opened  / push stack / CurParent = li`
+1. `                  Item3  / parent = li    / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </li></ol>   <p>    / parent -> body / HasChild / render tag Opened  / push stack / CurParent = p`
+1. `                   goodbye/ parent = p     / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </p>         Later  / parent -> body / NO child / render text        / NO push    / CurParent unchanged`
+1. `POP / </body>`
+1. `POP / </html>`
 
 The pop's are the tricky part.
 
-
 Pops go like this:
-
 
 5) We know parent of ul != CurParent (div), so we pop until we find CurParent (DEID for div)
      Pop 1 = div, close ... CurParent -> body [DEID match]
