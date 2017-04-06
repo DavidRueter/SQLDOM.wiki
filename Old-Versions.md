@@ -6,6 +6,7 @@ Though documentation and files from SourceForge.net have been moved here to GitH
 
 The following is a quick recap of past versions:
 
+**Post-Version .927**
 Starting with version .927 there is an alternate flavor of SQLDOM available.
 
 The standard version uses only temporary tables and temporary stored procedures. This is very portable: no changes are made to persistent database objects.
@@ -42,8 +43,8 @@ This will return the SQL code you need to execute on each new SQL connection to 
 * Fixed a problem with parsing script tags that contain text nodes in certain cases due to a bug introduced by optimizations in version .918
 * Made improvement to quote detection logic that caused problems with a "/" in attribute values when @Tolerate flag was not set.
 
-**Version (.920)**
-* Version .920 2/23/2012
+**Version .920**
+2/23/2012
 * Refactor #spgetDOMHTML to fix bugs, streamline
 * Note: .919 2/21/2012 had only minor fixes to rendering of comments in #spgetDOMHTML. This was completely replaced by refactored version in .920
 
