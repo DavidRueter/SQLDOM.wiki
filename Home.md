@@ -22,7 +22,7 @@ For example, given HTML like this:
 
 SQL DOM would parse like this:
 
-Tag	HUID
+```Tag	HUID
 html	1
 head	1.1
 title	1.1.1
@@ -30,7 +30,7 @@ title	1.1.1
 body	1.2
 div	1.2.1
 {text}	1.2.1.1
-
+```
 
 What this means for detecting erroneous HTML is this: when HUID numbering jumps unexpectedly, this is indicative of bad HTML.
 
