@@ -17,7 +17,8 @@ For example, given HTML like this:
 <body>
 <div>Hello World</div>
 </body>
-</html>```
+</html>
+```
 
 SQL DOM would parse like this:
 
